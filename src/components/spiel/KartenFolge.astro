@@ -1,0 +1,183 @@
+---
+// Kartenfolge: zeigt immer eine Karte und wechselt alle 3 Sekunden sanft zur nächsten (nur Desktop).
+// Auf dem Handy, mit reduzierter Bewegung und ohne JavaScript bleibt das ruhige Standbild mit allen Karten.
+import type { RingText } from '../../data/spiel';
+import type { Karte } from '../../data/spielKarten';
+
+interface Props { cards: Karte[]; text: RingText; label: string; staticSrc: string; staticAlt: string }
+const { cards, text: R, label, staticSrc, staticAlt } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const DATA = cards.map((c) => ({ src: `${base}img/spielablauf/karten/${c.file}`, w: c.w, h: c.h, alt: c.alt }));
+---
+
+<div class="kf" data-kf data-cards={JSON.stringify(DATA)}>
+  <img class="kf-static" src={staticSrc} alt={staticAlt} width="1600" height="1200" loading="lazy" decoding="async" />
+
+  <div class="kf-live" role="group" aria-roledescription={R.role} aria-label={label}>
+    <div class="kf-stage" data-kf-stage></div>
+    <div class="kf-ctrl">
+      <div class="kf-dots" data-kf-dots></div>
+      <button type="button" class="kf-play" data-kf-play aria-pressed="false" aria-label={R.pause}>
+        <svg class="kf-i-pause" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="4.5" y="3.5" width="4" height="13" rx="1.2"/><rect x="11.5" y="3.5" width="4" height="13" rx="1.2"/></svg>
+        <svg class="kf-i-play" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M6 3.8v12.4a1 1 0 0 0 1.5.86l10-6.2a1 1 0 0 0 0-1.72l-10-6.2A1 1 0 0 0 6 3.8z"/></svg>
+      </button>
+    </div>
+    <div class="kf-sr" aria-live="off" data-kf-live></div>
+  </div>
+</div>
+
+<script>
+  type Card = { src: string; w: number; h: number; alt: string };
+  const mq = matchMedia('(max-width: 640px), (prefers-reduced-motion: reduce)');
+
+  function setup(root: HTMLElement) {
+    const cards: Card[] = JSON.parse(root.dataset.cards || '[]');
+    const N = cards.length;
+    if (N < 2) return;
+    const live = root.querySelector<HTMLElement>('.kf-live')!;
+    const stage = root.querySelector<HTMLElement>('[data-kf-stage]')!;
+    const dotsEl = root.querySelector<HTMLElement>('[data-kf-dots]')!;
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-kf-play]')!;
+    const sr = root.querySelector<HTMLElement>('[data-kf-live]')!;
+    let els: HTMLElement[] = [], dots: HTMLButtonElement[] = [];
+    let cur = 0, built = false, near = false, inView = false;
+    let userPaused = false, hover = false, focused = false;
+
+    function updatePause() {
+      const paused = userPaused || hover || focused || !inView || document.hidden;
+      root.classList.toggle('is-paused', paused);
+      sr.setAttribute('aria-live', userPaused ? 'polite' : 'off');
+    }
+    // Läuft die Zeit (Füllung des aktiven Punktes) neu an
+    function restart() {
+      const d = dots[cur];
+      if (!d) return;
+      d.classList.remove('is-active'); void d.offsetWidth; d.classList.add('is-active');
+    }
+    function paint() {
+      els.forEach((el, i) => {
+        el.classList.remove('is-current', 'is-before', 'is-after');
+        el.classList.add(i === cur ? 'is-current' : i === (cur - 1 + N) % N ? 'is-before' : 'is-after');
+        el.setAttribute('aria-hidden', String(i !== cur));
+      });
+      dots.forEach((d, i) => {
+        d.classList.toggle('is-active', i === cur);
+        if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }
+    function go(i: number, manual: boolean) {
+      cur = (i + N) % N;
+      paint(); restart();
+      if (manual) sr.textContent = cards[cur].alt;
+    }
+    function build() {
+      built = true;
+      els = cards.map((c) => {
+        const d = document.createElement('div');
+        d.className = 'kf-card';
+        const img = new Image();
+        img.src = c.src; img.alt = c.alt; img.lang = 'de'; img.width = c.w; img.height = c.h;
+        img.decoding = 'async'; img.draggable = false;
+        d.appendChild(img); stage.appendChild(d);
+        return d;
+      });
+      dots = cards.map((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'kf-dot'; b.setAttribute('aria-label', `${i + 1} / ${N}`);
+        b.innerHTML = '<span></span>';
+        b.addEventListener('click', () => go(i, true));
+        dotsEl.appendChild(b);
+        return b;
+      });
+      root.classList.add('kf-init'); // erster Aufbau ohne Übergang
+      paint();
+    }
+
+    // Die Füllung des aktiven Punktes dauert 3 Sekunden: danach kommt die nächste Karte
+    dotsEl.addEventListener('animationend', (e) => {
+      if ((e as AnimationEvent).animationName === 'kf-fill') go(cur + 1, false);
+    });
+    live.addEventListener('pointerenter', () => { hover = true; updatePause(); });
+    live.addEventListener('pointerleave', () => { hover = false; updatePause(); });
+    live.addEventListener('focusin', () => { focused = true; updatePause(); });
+    live.addEventListener('focusout', () => { focused = false; updatePause(); });
+    live.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, true); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, true); }
+    });
+    playBtn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      playBtn.setAttribute('aria-pressed', String(userPaused));
+      updatePause();
+    });
+    document.addEventListener('visibilitychange', updatePause);
+
+    async function activate() {
+      if (mq.matches || !near) { root.classList.remove('is-live'); updatePause(); return; }
+      if (!built) build();
+      // erst zeigen, wenn die erste Karte geladen ist
+      const first = els[0].querySelector('img') as HTMLImageElement;
+      await Promise.race([first.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1200))]);
+      if (mq.matches) { root.classList.remove('is-live'); updatePause(); return; }
+      root.classList.add('is-live');
+      restart(); updatePause();
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('kf-init')));
+    }
+    mq.addEventListener('change', activate);
+
+    // Karten erst laden, wenn die Station fast im Bild ist
+    const nearObs = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) { near = true; nearObs.disconnect(); activate(); }
+    }, { rootMargin: '500px 0px' });
+    nearObs.observe(root);
+    // Zeit läuft nur, solange die Karten sichtbar sind
+    new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; updatePause(); }, { threshold: 0.3 }).observe(root);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-kf]').forEach(setup);
+</script>
+
+<style is:global>
+  .kf { position: relative; width: 100%; height: 100%; }
+  .kf-static { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .kf-live { display: none; position: absolute; inset: 0; overflow: hidden;
+    background:
+      radial-gradient(60% 56% at 50% 44%, #fffaf3 0, rgba(255,250,243,0) 74%),
+      radial-gradient(42% 42% at 6% 8%, #f3e4f3 0, transparent 72%),
+      radial-gradient(42% 42% at 96% 94%, #e9f0da 0, transparent 72%),
+      var(--color-cream-deep); }
+  .kf.is-live .kf-live { display: block; }
+  .kf.is-live .kf-static { display: none; }
+  .kf-stage { position: absolute; inset: 0; }
+
+  .kf-card { position: absolute; inset: 18px 18px 56px; opacity: 0; pointer-events: none;
+    transform: translate3d(16%, 0, 0) scale(.9);
+    transition: opacity .55s ease, transform .85s cubic-bezier(.22, .8, .28, 1); will-change: transform, opacity; }
+  .kf-card img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-select: none;
+    filter: drop-shadow(0 10px 16px rgba(43, 42, 40, .2)); }
+  .kf-card.is-before { transform: translate3d(-16%, 0, 0) scale(.9); }
+  .kf-card.is-current { opacity: 1; transform: none; z-index: 2; }
+  .kf-init .kf-card { transition: none; }
+
+  .kf-ctrl { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; align-items: center; gap: 10px; z-index: 5; }
+  .kf-dots { display: flex; align-items: center; }
+  .kf-dot { display: grid; place-items: center; padding: 8px 4px; border: 0; background: none; cursor: pointer; }
+  .kf-dot span { position: relative; display: block; width: 10px; height: 10px; border-radius: 99px; overflow: hidden; background: rgba(110, 60, 110, .22); transition: width .4s cubic-bezier(.22, .8, .28, 1), background .3s; }
+  .kf-dot:hover span { background: rgba(110, 60, 110, .4); }
+  .kf-dot.is-active span { width: 34px; }
+  .kf-dot span::after { content: ''; position: absolute; inset: 0; background: var(--color-brand); transform: scaleX(0); transform-origin: left center; }
+  .kf-dot.is-active span::after { animation: kf-fill 3s linear forwards; }
+  .kf.is-paused .kf-dot.is-active span::after { animation-play-state: paused; }
+  @keyframes kf-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .kf-dot:focus-visible { outline: 3px solid #c9a4e6; outline-offset: 0; border-radius: 99px; }
+
+  .kf-play { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1.5px solid rgba(110, 60, 110, .2); background: rgba(255, 255, 255, .8); color: #5b2350; cursor: pointer; transition: transform .2s, border-color .2s; }
+  .kf-play svg { fill: currentColor; }
+  .kf-play:hover { transform: translateY(-2px); border-color: #c9a4e6; }
+  .kf-play:focus-visible { outline: 3px solid #c9a4e6; outline-offset: 2px; }
+  .kf-play .kf-i-play { display: none; }
+  .kf-play[aria-pressed="true"] .kf-i-pause { display: none; }
+  .kf-play[aria-pressed="true"] .kf-i-play { display: block; }
+
+  .kf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>

@@ -3,6 +3,8 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { getSpiel } from '../../data/spiel';
 import BeduerfnisRing from './BeduerfnisRing.astro';
+import KartenFolge from './KartenFolge.astro';
+import { KARTEN } from '../../data/spielKarten';
 
 interface Props { lang?: string }
 const { lang = 'de' } = Astro.props;
@@ -39,12 +41,15 @@ const imageSrc = (file: string) =>
   {C.stations.map((s, i) => {
     const src = imageSrc(s.image);
     const isRing = i === 8; // Bedürfniskreise: drehender Ring auf dem Desktop
+    const karten = KARTEN[i]; // Fragekarten, Blitzkarten, Situationskarten: Kartenfolge auf dem Desktop
     return (
       <Fragment>
       <li class:list={['station', i % 2 === 1 && 'is-flip', isRing && 'station--ring']} id={`schritt-${i + 1}`} data-station>
         <figure class="station-media">
           {isRing && src ? (
             <BeduerfnisRing text={C.ring} staticSrc={src} staticAlt={s.alt} />
+          ) : karten && src ? (
+            <KartenFolge cards={karten} text={C.ring} label={s.heading} staticSrc={src} staticAlt={s.alt} />
           ) : src ? (
             <img src={src} alt={s.alt} width="1200" height="900" loading="lazy" decoding="async" />
           ) : (
