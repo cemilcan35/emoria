@@ -1,0 +1,307 @@
+---
+// Seite "Über uns": eine kleine visuelle Reise in fünf Abschnitten (A bis E) und ein stiller Wissenschaftsteil.
+// Texte: src/data/ueber.ts (alle 9 Sprachen). Bilder: public/img/ueber-uns/ und public/img/spielablauf/01-yubuu-lumora.webp
+import { getUeber } from '../data/ueber';
+
+interface Props { lang?: string }
+const { lang = 'de' } = Astro.props;
+const T = getUeber(lang);
+const base = import.meta.env.BASE_URL;
+const prefix = lang === 'de' ? base : `${base}${lang}/`;
+const img = (f: string) => `${base}img/ueber-uns/${f}`;
+
+// **fett** im Text
+const rich = (s: string) => s.split('**').map((t, i) => ({ t, b: i % 2 === 1 }));
+
+// Sterne im Weltraum-Abschnitt: immer dieselben, damit die Seite beim Bauen stabil bleibt
+let seed = 11;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const STARS = Array.from({ length: 46 }, (_, i) => ({
+  x: +(rnd() * 100).toFixed(1), y: +(14 + rnd() * 66).toFixed(1),
+  s: +(1.2 + rnd() * 2.2).toFixed(1), d: +(rnd() * 6).toFixed(1), dur: +(3.6 + rnd() * 4).toFixed(1),
+  tw: i % 3 !== 0,
+}));
+
+// Nur überprüfbare Quellen (DOI über Crossref geprüft, Fassungen frei zugänglich)
+const SOURCES = [
+  {
+    cite: 'Durlak, J. A., Weissberg, R. P., Dymnicki, A. B., Taylor, R. D., & Schellinger, K. B. (2011). The Impact of Enhancing Students’ Social and Emotional Learning: A Meta-Analysis of School-Based Universal Interventions. Child Development, 82(1).',
+    doi: 'https://doi.org/10.1111/j.1467-8624.2010.01564.x',
+    free: 'https://casel.s3.us-east-2.amazonaws.com/meta-analysis-child-development-1.pdf',
+  },
+  {
+    cite: 'Cipriano, C., Strambler, M. J., Naples, L. H., Ha, C., Kirk, M., Wood, M., et al. (2023). The State of Evidence for Social and Emotional Learning: A Contemporary Meta-Analysis of Universal School-Based SEL Interventions. Child Development, 94(5).',
+    doi: 'https://doi.org/10.1111/cdev.13968',
+    free: 'https://osf.io/wscgq/',
+  },
+];
+---
+
+<div class="ue" data-ue>
+  <script is:inline>
+    // Sanfte Animationen nur auf großen Bildschirmen und ohne reduzierte Bewegung
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('(max-width: 640px)').matches) {
+      document.currentScript.parentElement.classList.add('ue-js');
+    }
+  </script>
+
+  <!-- A: Der Einstieg -->
+  <header class="ue-a">
+    <div class="ue-shapes" aria-hidden="true"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+    <div class="ue-wrap">
+      <p class="ue-eyebrow">✦ {T.eyebrow}</p>
+      <h1 class="ue-h1">{T.headline}</h1>
+      <div class="ue-a-text">
+        <p class="ue-lead">{T.a1}</p>
+        <p>{rich(T.a2).map((p) => (p.b ? <strong>{p.t}</strong> : p.t))}</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- B: Warum Gefühle wichtig sind -->
+  <section class="ue-b" aria-labelledby="ue-b-h">
+    <div class="ue-wrap">
+      <h2 id="ue-b-h" class="ue-label" data-reveal>{T.bLabel}</h2>
+
+      <div class="ue-row ue-row--l">
+        <div class="ue-text" data-reveal><p>{T.b1}</p></div>
+        <figure class="ue-fig" data-reveal>
+          <img src={img('telescope.webp')} alt={T.alts.telescope} width="445" height="355" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+
+      <div class="ue-row ue-row--solo">
+        <div class="ue-text" data-reveal><p>{rich(T.b2).map((p) => (p.b ? <strong>{p.t}</strong> : p.t))}</p></div>
+      </div>
+
+      <div class="ue-row ue-row--r">
+        <figure class="ue-fig" data-reveal>
+          <img src={img('butterfly.webp')} alt={T.alts.butterfly} width="358" height="357" loading="lazy" decoding="async" />
+        </figure>
+        <div class="ue-text" data-reveal><p>{T.b3}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Die zentrale Frage -->
+  <div class="ue-q">
+    <div class="ue-wrap">
+      <p class="ue-q-text" data-reveal>{T.qLead}<em>{T.qEm}</em></p>
+    </div>
+  </div>
+
+  <!-- C: Die Entstehung von EMORIA -->
+  <section class="ue-c" aria-labelledby="ue-c-h">
+    <div class="ue-stars" aria-hidden="true">
+      {STARS.map((s) => (
+        <i class:list={[s.tw && 'tw']} style={`left:${s.x}%;top:${s.y}%;width:${s.s}px;height:${s.s}px;--d:${s.d}s;--t:${s.dur}s`}></i>
+      ))}
+    </div>
+    <div class="ue-wrap ue-wrap--c">
+      <h2 id="ue-c-h" class="ue-label ue-label--light" data-reveal>{T.cLabel}</h2>
+      <figure class="ue-scene" data-reveal>
+        <img src={`${base}img/spielablauf/01-yubuu-lumora.webp`} alt={T.alts.lumoria} width="1200" height="650" loading="lazy" decoding="async" />
+      </figure>
+      <p class="ue-c-text" data-reveal>{T.c}</p>
+    </div>
+  </section>
+
+  <!-- D: Unser erstes Spiel -->
+  <section class="ue-d" aria-labelledby="ue-d-h">
+    <div class="ue-wrap">
+      <div class="ue-d-grid">
+        <div class="ue-d-text" data-reveal>
+          <h2 id="ue-d-h" class="ue-label">{T.dLabel}</h2>
+          <p>{rich(T.d).map((p) => (p.b ? <strong>{p.t}</strong> : p.t))}</p>
+          <a class="ue-btn" href={`${prefix}spiel/`}>{T.dCta}<span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="ue-d-fig" data-reveal>
+          <img src={img('gefuehlsrad.webp')} alt={T.alts.wheel} width="880" height="1085" loading="lazy" decoding="async" />
+          <figcaption class="ue-badge"><span aria-hidden="true"></span>{T.dBadge}</figcaption>
+        </figure>
+      </div>
+      <p class="ue-outlook" data-reveal>{T.outlook}</p>
+    </div>
+  </section>
+
+  <!-- E: Der Abschluss -->
+  <section class="ue-e">
+    <div class="ue-wrap">
+      <img class="ue-wink" src={img('wink-grass.webp')} alt={T.alts.wink} width="330" height="245" loading="lazy" decoding="async" />
+      <p class="ue-closing">
+        <span class="c1" data-reveal>{T.closing1}</span>
+        <span class="c2" data-reveal>{T.closing2}</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Wissenschaftlicher Hintergrund: ganz am Ende, bewusst leise -->
+  <aside class="ue-sci" aria-labelledby="ue-sci-h">
+    <div class="ue-sci-in">
+      <h2 id="ue-sci-h">{T.sciTitle}</h2>
+      <p>{T.sciIntro}</p>
+      <ul>
+        {SOURCES.map((s) => (
+          <li>
+            <p class="cite" lang="en">{s.cite}</p>
+            <p class="links">
+              <a href={s.doi} target="_blank" rel="noopener">{T.sciStudy}</a>
+              <span aria-hidden="true">·</span>
+              <a href={s.free} target="_blank" rel="noopener">{T.sciFree}</a>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p>{T.sciNote} <a href={`${prefix}wissenschaftlicher-hintergrund`}>{T.sciMore}</a></p>
+      <p class="more"><a href={`${prefix}ueber-emoria`}>{T.moreEmoria} →</a></p>
+    </div>
+  </aside>
+
+  <script is:inline>
+    (() => {
+      const root = document.querySelector('[data-ue]');
+      if (!root || !root.classList.contains('ue-js')) return;
+      const items = root.querySelectorAll('[data-reveal]');
+      if (!('IntersectionObserver' in window)) { items.forEach((e) => e.classList.add('is-in')); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+      }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+      items.forEach((e) => io.observe(e));
+    })();
+  </script>
+</div>
+
+<style>
+  .ue { position: relative; overflow-x: hidden; overflow-x: clip; color: var(--color-ink); }
+  .ue-wrap { position: relative; z-index: 1; width: 100%; max-width: 70rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); box-sizing: border-box; }
+
+  /* Gemeinsame Typografie */
+  .ue p { margin: 0 0 1.35rem; font-family: var(--font-body); font-size: clamp(1.0625rem, 0.45vw + 0.98rem, 1.2rem); line-height: 1.75; color: var(--color-ink-soft); }
+  .ue strong { font-weight: 600; color: var(--color-ink); background: linear-gradient(transparent 62%, rgba(255, 179, 175, .5) 62%) no-repeat 0 0 / 100% 100%; }
+  .ue-label { margin: 0 0 clamp(1.5rem, 4vw, 2.5rem); font-family: var(--font-body); font-size: .8125rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; line-height: 1.3; color: var(--color-terracotta-deep); }
+  .ue-label--light { color: var(--color-brand-soft); text-align: center; }
+  .ue a:focus-visible { outline: 3px solid var(--color-petrol); outline-offset: 3px; border-radius: 6px; }
+
+  /* A: Einstieg */
+  .ue-a { position: relative; padding: clamp(7.5rem, 15vw, 11rem) 0 clamp(3.5rem, 8vw, 6.5rem); }
+  .ue-shapes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .ue-shapes span { position: absolute; border-radius: 62% 38% 55% 45% / 48% 58% 42% 52%; }
+  .ue-shapes .s1 { width: min(46vw, 34rem); aspect-ratio: 1.1; top: 1.5rem; right: -10vw; background: var(--color-gold-soft); opacity: .8; }
+  .ue-shapes .s2 { width: min(36vw, 26rem); aspect-ratio: 1; top: 22rem; left: -12vw; background: var(--color-petrol-soft); opacity: .85; border-radius: 41% 59% 48% 52% / 56% 44% 56% 44%; }
+  .ue-shapes .s3 { width: min(22vw, 15rem); aspect-ratio: 1.2; top: 9rem; left: 44%; background: var(--color-terracotta-soft); opacity: .4; border-radius: 55% 45% 38% 62% / 47% 60% 40% 53%; }
+  .ue-eyebrow { margin: 0 0 1.25rem; font-family: var(--font-body); font-size: .8125rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; line-height: 1.3; color: var(--color-terracotta-deep); }
+  .ue-h1 { margin: 0; max-width: 18ch; font-size: clamp(2.3rem, 6vw, 4.6rem); line-height: 1.06; text-wrap: balance; }
+  .ue-a-text { max-width: 38rem; margin-top: clamp(2rem, 5vw, 4rem); }
+  .ue-lead { font-size: clamp(1.2rem, 1vw + 1rem, 1.45rem) !important; line-height: 1.6 !important; color: var(--color-ink) !important; }
+
+  /* B: Warum Gefühle wichtig sind */
+  .ue-b { padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(4rem, 9vw, 8rem); background: linear-gradient(180deg, var(--color-cream) 0, #fbe9d6 35%, var(--color-cream-deep) 100%); }
+  .ue-row { display: grid; gap: 2rem; align-items: center; margin-top: clamp(2.5rem, 7vw, 6rem); }
+  .ue-row:first-of-type { margin-top: 0; }
+  .ue-text { max-width: 36rem; }
+  .ue-text p:last-child { margin-bottom: 0; }
+  .ue-fig { margin: 0; display: flex; justify-content: center; }
+  .ue-fig img { display: block; width: min(100%, 16rem); height: auto; filter: drop-shadow(0 16px 22px rgba(43, 42, 40, .16)); }
+
+  /* Die zentrale Frage */
+  .ue-q { padding: clamp(5rem, 15vw, 12rem) 0; background: linear-gradient(180deg, var(--color-cream-deep) 0, #f4d9c9 45%, #cfc0e1 100%); text-align: center; }
+  .ue-q-text { max-width: 22ch; margin: 0 auto !important; font-family: var(--font-display) !important; font-weight: 600; font-size: clamp(1.9rem, 5.2vw, 3.9rem) !important; line-height: 1.16 !important; color: var(--color-ink) !important; text-wrap: balance; }
+  .ue-q-text em { font-style: normal; color: var(--color-terracotta-deep); background: linear-gradient(var(--color-brand), var(--color-brand)) no-repeat 0 96% / 100% .09em; padding-bottom: .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  /* C: Die Entstehung von EMORIA, ein Stück Weltraum */
+  .ue-c { position: relative; padding: clamp(6.5rem, 14vw, 10.5rem) 0 clamp(8rem, 17vw, 14rem); background: linear-gradient(180deg, #cfc0e1 0, #8d84b8 7%, #4b4a86 15%, #232650 27%, #0b1026 44%, #0b1026 64%, #1a1f48 77%, #6b6694 88%, #ecd0c4 95%, var(--color-cream) 100%); }
+  .ue-stars { position: absolute; inset: 0; pointer-events: none; }
+  .ue-stars i { position: absolute; border-radius: 50%; background: var(--color-star); opacity: .7; }
+  .ue-wrap--c { text-align: center; }
+  .ue-scene { margin: 0 auto clamp(1.25rem, 3vw, 2rem); max-width: 62rem; }
+  .ue-scene img { display: block; width: 100%; height: auto; -webkit-mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, #000 54%, transparent 100%); mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, #000 54%, transparent 100%); }
+  .ue-c .ue-c-text { max-width: 32rem; margin: 0 auto; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.45; color: #f4ebd0; text-wrap: balance; }
+
+  /* D: Unser erstes Spiel */
+  .ue-d { padding: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 7vw, 6rem); }
+  .ue-d-grid { display: grid; gap: clamp(2rem, 5vw, 3.5rem); align-items: center; }
+  .ue-d-text { max-width: 36rem; }
+  .ue-d-fig { position: relative; margin: 0; width: min(100%, 24rem); justify-self: center; aspect-ratio: 4 / 5; border-radius: 1.5rem; overflow: hidden; background: var(--color-cream-deep); box-shadow: var(--shadow-lift); }
+  .ue-d-fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ue-badge { position: absolute; left: .9rem; top: .9rem; display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem; border-radius: var(--radius-pill); background: rgba(255, 255, 255, .94); font-family: var(--font-body); font-size: .8125rem; font-weight: 600; letter-spacing: .02em; color: var(--color-terracotta-deep); box-shadow: 0 2px 8px rgba(43, 42, 40, .12); }
+  .ue-badge span { width: .5rem; height: .5rem; border-radius: 50%; background: var(--color-gold); }
+  .ue-btn { display: inline-flex; align-items: center; gap: .6rem; margin-top: .5rem; padding: .75rem 1.4rem; border: 1.5px solid var(--color-terracotta-deep); border-radius: var(--radius-pill); font-family: var(--font-body); font-size: 1rem; font-weight: 600; line-height: 1.3; text-decoration: none; color: var(--color-terracotta-deep); transition: background-color .25s, color .25s, transform .25s; }
+  .ue-btn:hover { background: var(--color-terracotta-deep); color: #fff; transform: translateY(-1px); }
+  .ue-btn span { transition: transform .25s; }
+  .ue-btn:hover span { transform: translateX(3px); }
+  .ue-outlook { max-width: 36rem; margin: clamp(3.5rem, 8vw, 6.5rem) auto 0 !important; text-align: center; }
+  .ue-outlook::before { content: '✦'; content: '✦' / ''; display: block; margin-bottom: 1rem; font-size: 1.1rem; color: var(--color-brand-soft); }
+
+  /* E: Abschluss */
+  .ue-e { padding: clamp(4rem, 11vw, 9rem) 0 clamp(5rem, 11vw, 9rem); text-align: center; }
+  .ue-wink { display: block; width: clamp(6.5rem, 14vw, 8.5rem); height: auto; margin: 0 auto clamp(1.5rem, 4vw, 2.5rem); }
+  .ue-closing { max-width: 24ch; margin: 0 auto !important; font-family: var(--font-display) !important; font-weight: 600; font-size: clamp(1.7rem, 4.4vw, 3.1rem) !important; line-height: 1.2 !important; color: var(--color-ink) !important; text-wrap: balance; }
+  .ue-closing span { display: block; }
+  .ue-closing .c2 { margin-top: .45em; color: var(--color-terracotta-deep); }
+
+  /* Wissenschaftlicher Hintergrund */
+  .ue-sci { padding: 0 clamp(1.25rem, 5vw, 3rem) clamp(3.5rem, 8vw, 5.5rem); }
+  .ue-sci-in { max-width: 40rem; margin-inline: auto; padding-top: 2.25rem; border-top: 1px solid var(--color-cream-edge); }
+  .ue-sci h2 { margin: 0 0 .75rem; font-family: var(--font-body); font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink-soft); }
+  .ue-sci p { margin: 0 0 1rem; font-size: .9375rem; line-height: 1.65; color: var(--color-ink-soft); }
+  .ue-sci ul { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: 1rem; }
+  .ue-sci .cite { margin-bottom: .25rem; font-size: .875rem; line-height: 1.55; }
+  .ue-sci .links { margin: 0; font-size: .875rem; }
+  .ue-sci .links span { margin-inline: .35rem; color: var(--color-ink-faint); }
+  .ue-sci a { color: var(--color-terracotta-deep); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .ue-sci a:hover { color: var(--color-ink); }
+  .ue-sci .more { margin: 1.6rem 0 0; font-size: 1rem; font-weight: 600; }
+  .ue-sci .more a { text-decoration: none; }
+  .ue-sci .more a:hover { text-decoration: underline; }
+
+  /* Große Bildschirme: Text und Bilder nebeneinander, leicht versetzt */
+  @media (min-width: 900px) {
+    .ue-a-text { margin-left: clamp(0rem, 14vw, 13rem); }
+    .ue-row--l { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 4rem; }
+    .ue-row--r { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4rem; }
+    .ue-row--solo { justify-items: end; }
+    .ue-row--solo .ue-text { margin-right: clamp(0rem, 6vw, 5rem); }
+    .ue-d-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 4.5rem; }
+    .ue-d-fig { justify-self: end; }
+  }
+
+  /* Telefon: alles untereinander, ruhig und ohne Bewegung */
+  @media (max-width: 640px) {
+    .ue-fig img { width: min(70%, 13rem); }
+    .ue-row--r .ue-fig { order: 2; }
+    .ue-shapes .s1 { right: -22vw; top: 3rem; }
+    .ue-shapes .s2 { left: -24vw; top: 26rem; }
+    .ue-shapes .s3 { display: none; }
+    .ue-btn { width: 100%; justify-content: center; box-sizing: border-box; }
+    .ue-lead { font-size: 1.125rem !important; }
+    .ue-scene { max-width: none; margin-inline: -1.25rem; }
+    .ue-d-fig { width: min(100%, 19rem); }
+  }
+
+  /* Sanfte Bewegung: nur Computer und Tablets, und nur ohne reduzierte Bewegung */
+  .ue-js .ue-h1, .ue-js .ue-eyebrow, .ue-js .ue-a-text { animation: ue-rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .ue-js .ue-h1 { animation-delay: .08s; }
+  .ue-js .ue-a-text { animation-delay: .24s; }
+  .ue-js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
+  .ue-js [data-reveal].is-in { opacity: 1; transform: none; }
+  .ue-js .ue-q-text[data-reveal] { transition-duration: 1.4s; }
+  .ue-js .ue-q-text em { background-size: 0 .09em; transition: background-size 1.3s .5s ease; }
+  .ue-js .ue-q-text.is-in em { background-size: 100% .09em; }
+  .ue-js .ue-text strong, .ue-js .ue-d-text strong { background-size: 0 100%; transition: background-size 1.1s .5s ease; }
+  .ue-js .ue-text.is-in strong, .ue-js .ue-d-text.is-in strong { background-size: 100% 100%; }
+  .ue-js .ue-scene { transform: translateY(18px) scale(1.04); }
+  .ue-js .ue-scene.is-in { transform: none; transition-duration: 1.6s; }
+  .ue-js .ue-closing .c2[data-reveal] { transition-delay: .5s; }
+  @keyframes ue-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  @media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
+    .ue-shapes span { animation: ue-drift 22s ease-in-out infinite alternate; }
+    .ue-shapes .s2 { animation-duration: 28s; animation-delay: -9s; }
+    .ue-shapes .s3 { animation-duration: 25s; animation-delay: -4s; }
+    .ue-stars i.tw { animation: ue-twinkle var(--t) ease-in-out var(--d) infinite alternate; }
+    .ue-wink { animation: ue-bob 7s ease-in-out infinite; }
+  }
+  @keyframes ue-drift { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(0, -16px, 0) rotate(4deg); } }
+  @keyframes ue-twinkle { from { opacity: .2; } to { opacity: .95; } }
+  @keyframes ue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+</style>
