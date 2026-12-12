@@ -1,29 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-const base = import.meta.env.BASE_URL; // e.g. "/emoria/"
+import UeberUns from '../../components/UeberUns.astro';
 ---
 
 <Base lang="fr" title="À propos de nous — EMORIA" current="À propos"
   description="Le fondateur d'EMORIA a accumulé plus de dix ans d'expérience dans différents domaines sociaux et pédagogiques.">
-  <article class="bg-[var(--color-cream)]">
-    <div class="mx-auto max-w-3xl px-6 pb-14 pt-36 text-center">
-      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--color-brand)]">✦ À propos de nous</p>
-      <h1 class="mt-3 text-4xl sm:text-6xl">À propos de nous</h1>
-    </div>
-
-    <div class="mx-auto grid max-w-3xl items-start gap-10 px-6 pb-24 sm:grid-cols-[auto_1fr]">
-      <img src={`${base}img/yubuu-headshot.png`} alt="Yubuu" loading="lazy"
-        class="mx-auto h-40 w-auto drop-shadow-[0_16px_26px_rgba(43,42,40,0.16)] sm:h-52" />
-      <div class="space-y-6 text-lg text-[var(--color-ink-soft)]">
-        <p>Le fondateur d'EMORIA a accumulé plus de dix ans d'expérience dans différents domaines sociaux et pédagogiques : dans des crèches d'intégration, des écoles dont des écoles spécialisées, des groupes de vie intensifs, des services de conseil ainsi que l'aide à la jeunesse et aux familles.</p>
-        <p>De toutes ces expériences, une chose est devenue de plus en plus claire : les émotions déterminent notre vie et nos décisions bien plus que nous n'en avons souvent conscience. Elles influencent la façon dont nous allons vers les autres, dont nous gérons les conflits et dont nous nous comprenons nous-mêmes. Et pourtant, beaucoup d'adultes n'ont appris que tard, voire jamais, à en parler. C'est une lacune qui se transmet souvent sans qu'on le remarque à la génération suivante.</p>
-        <p>C'est précisément pour cela qu'il importait au fondateur que les enfants et les jeunes apprennent tôt à reconnaître leurs émotions et à pouvoir en parler. Chaque enfant devrait avoir, dans le système éducatif, la possibilité de faire connaissance avec ses émotions et d'avoir le droit d'en parler, quel que soit l'établissement dans lequel il grandit. Si les enfants ne l'apprennent ni à la crèche, ni à l'école, ni à la maison, où alors ?</p>
-        <p class="italic text-[var(--color-ink)]">EMORIA est née de cette conviction.</p>
-      </div>
-    </div>
-
-    <div class="mx-auto max-w-2xl px-6 pb-20 text-center">
-      <a href={`${base}fr/ueber-emoria`} class="font-[var(--font-body)] font-semibold text-[var(--color-brand)] hover:text-[var(--color-brand-deep)]">En savoir plus sur EMORIA →</a>
-    </div>
-  </article>
+  <UeberUns lang="fr" />
 </Base>
