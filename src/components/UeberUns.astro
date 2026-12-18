@@ -153,8 +153,8 @@ const SOURCES = [
   .ue .orbit .planet:last-child { right: 12%; bottom: 4%; }
 
   /* Planeten: Kugel mit drehender Oberfläche, Schattenseite, Lufthülle, Ring vorn und hinten */
-  .ue .planet { position: absolute; width: var(--s); height: var(--s); animation: float 9s ease-in-out infinite alternate; }
-  .ue .planet i { position: absolute; inset: 0; z-index: 1; border-radius: 50%; overflow: hidden; background: var(--c); box-shadow: 0 0 calc(var(--s) * .28) color-mix(in srgb, var(--c) 55%, transparent); isolation: isolate; }
+  .ue .planet { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; box-shadow: 0 0 calc(var(--s) * .28) color-mix(in srgb, var(--c) 55%, transparent); animation: float 9s ease-in-out infinite alternate; }
+  .ue .planet i { position: absolute; inset: 0; z-index: 1; border-radius: 50%; overflow: hidden; background: var(--c); -webkit-clip-path: circle(50%); clip-path: circle(50%); isolation: isolate; }
   .ue .planet i::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 300%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015 0.06' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  2.4 0 0 0 -0.7'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / var(--s) var(--s); mix-blend-mode: overlay; animation: spin 24s linear infinite; }
   .ue .planet i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 28%, rgb(255 255 255 / .55), transparent 38%), radial-gradient(circle at 32% 30%, transparent 45%, rgb(14 10 40 / .72) 82%); box-shadow: inset 0 0 calc(var(--s) * .1) color-mix(in srgb, var(--c) 40%, #fff); }
   .ue .saturn::before, .ue .saturn::after { content: ''; position: absolute; inset: 31% -38%; border-radius: 50%; border: calc(var(--s) * .07) double color-mix(in srgb, var(--c) 65%, #fff); rotate: -18deg; }
