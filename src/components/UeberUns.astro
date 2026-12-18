@@ -145,7 +145,7 @@ const SOURCES = [
   .ue .huge { position: relative; max-width: 62rem; margin: 2rem auto; padding: 3.5rem 1.25rem; }
   .ue .huge p { position: relative; z-index: 1; max-width: 22ch; margin: 0 auto; font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4.8vw, 3.5rem); line-height: 1.18; text-wrap: balance; }
   .ue .huge.soft p { max-width: 36ch; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.4; font-weight: 500; }
-  .ue .ask { min-height: 34rem; display: grid; place-items: center; padding-inline: 1.25rem; overflow: hidden; }
+  .ue .ask { min-height: 34rem; display: grid; place-items: center; padding-inline: 1.25rem; overflow: clip; }
   .ue .ask p { position: relative; max-width: 20ch; margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.2; text-wrap: balance; }
   .ue .ask em { display: block; font-style: normal; font-size: 1.5em; color: #c25a3c; }
   .ue .orbit { position: absolute; left: 50%; top: 50%; width: min(56rem, 118vw); aspect-ratio: 2.1; translate: -50% -50%; border: 2px dashed color-mix(in srgb, currentColor 22%, transparent); border-radius: 50%; }
@@ -182,7 +182,7 @@ const SOURCES = [
   .ue .night .scene { width: min(60rem, 100vw - 1.5rem); max-width: none; position: relative; left: 50%; translate: -50% 0; margin: 1.5rem 0; -webkit-mask-image: radial-gradient(closest-side, #000 65%, transparent); mask-image: radial-gradient(closest-side, #000 65%, transparent); }
   .ue .night .lead { font-size: 1.25rem; line-height: 1.7; }
 
-  .ue .zeigt { width: 14rem; mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .ue .zeigt { width: 14rem; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
   .ue .wheel { max-width: 19rem; margin: 1.5rem auto; }
   .ue .wheel img { width: 100%; border-radius: 50% 50% 1.5rem 1.5rem; }
   .ue figcaption { font-size: .85rem; margin-top: .5rem; opacity: .8; }
@@ -213,10 +213,12 @@ const SOURCES = [
   .ue-h .hero { margin-top: 4.75rem; padding-top: 3.5rem; border-radius: 2.5rem 2.5rem 0 0; }
 
   /* Übergänge beim Scrollen, ohne JavaScript; jeder Block kommt etwas anders */
+  /* Einzeln ausgeschrieben: die Kurzform macht der CSS-Minifier beim Bauen ungültig */
   @supports (animation-timeline: view()) {
-    .ue .huge p, .ue .ask p { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
-    .ue .yb { animation: swing linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-    .ue .scene, .ue .wheel { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .ue .huge p, .ue .ask p, .ue .yb, .ue .scene, .ue .wheel { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); }
+    .ue .huge p, .ue .ask p { animation-name: grow; animation-range: entry 0% entry 90%; }
+    .ue .yb { animation-name: swing; animation-range: entry 0% cover 35%; }
+    .ue .scene, .ue .wheel { animation-name: rise; animation-range: entry 0% cover 30%; }
   }
   @keyframes grow { from { opacity: 0; scale: .86; } }
   @keyframes swing { from { opacity: 0; transform: translateX(-60px) rotate(-10deg); } }
