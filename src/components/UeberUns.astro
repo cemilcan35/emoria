@@ -1,6 +1,6 @@
 ---
-// Seite "Über uns": farbige Kapitel, ein Text pro Zeile, der Text läuft von oben nach unten.
-// Texte: src/data/ueber.ts (alle 9 Sprachen). Bilder: public/img/ueber-uns/ und public/img/spielablauf/01-yubuu-lumora.webp
+// Seite "Über uns": Nachtreise durch Yubuus Weltall. Der ganze Text ist sichtbar, große Sätze stehen für sich.
+// Texte: src/data/ueber.ts (alle 9 Sprachen). Planeten, Sterne und Galaxien sind reines CSS/SVG.
 import { getUeber } from '../data/ueber';
 
 interface Props { lang?: string }
@@ -8,168 +8,240 @@ const { lang = 'de' } = Astro.props;
 const T = getUeber(lang);
 const base = import.meta.env.BASE_URL;
 const prefix = lang === 'de' ? base : `${base}${lang}/`;
-const img = (f: string) => `${base}img/ueber-uns/${f}`;
-
-const rich = (s: string) => s.split('**').map((t, i) => ({ t, b: i % 2 === 1 }));
-const paras = (s: string): string[] => [s];
-
-let seed = 11;
-const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-const STARS = Array.from({ length: 40 }, () => ({ x: +(rnd() * 100).toFixed(1), y: +(rnd() * 100).toFixed(1), s: +(1.2 + rnd() * 2).toFixed(1) }));
-
+const im = (f: string) => `${base}img/${f}`;
+const [a2Pre, a2Big, a2Post] = T.a2.split('**');
+const [dPre, dName, dPost] = T.d.split('**');
+// erster Satz (oder Teil bis zum Doppelpunkt) groß, der Rest darunter
+const [cHead, ...cTail] = T.c.split(/(?<=[.:])\s/);
+const cFirst = cHead.replace(/\s?:$/, '.');
+const cJoined = cTail.join(' ');
+const cRest = cJoined.charAt(0).toLocaleUpperCase(lang) + cJoined.slice(1);
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const stars = (n: number) => Array.from({ length: n }, () => `left:${(rnd() * 96 + 2).toFixed(1)}%;top:${(rnd() * 94 + 3).toFixed(1)}%;--d:${(3 + rnd() * rnd() * 6).toFixed(1)}px;animation-delay:-${(rnd() * 5).toFixed(1)}s`);
+const galaxy = (n: number) => Array.from({ length: n }, (_, i) => {
+  const t = rnd(), a = (i % 3) * 2.094 + t * 5.2 + (rnd() - 0.5) * 0.55, r = 6 + t * 90 + (rnd() - 0.5) * 9;
+  return { x: (r * Math.cos(a)).toFixed(1), y: (r * Math.sin(a)).toFixed(1), s: (0.3 + rnd() * rnd() * 1.6 * (1 - t * 0.5)).toFixed(2), c: t < 0.2 ? '#ffe9b8' : ['#cfd8ff', '#e3c6ff', '#ffffff', '#ffc9c4'][i % 4] };
+});
 const SOURCES = [
   { cite: 'Durlak, J. A., Weissberg, R. P., Dymnicki, A. B., Taylor, R. D., & Schellinger, K. B. (2011). The Impact of Enhancing Students’ Social and Emotional Learning: A Meta-Analysis of School-Based Universal Interventions. Child Development, 82(1).', doi: 'https://doi.org/10.1111/j.1467-8624.2010.01564.x', free: 'https://casel.s3.us-east-2.amazonaws.com/meta-analysis-child-development-1.pdf' },
   { cite: 'Cipriano, C., Strambler, M. J., Naples, L. H., Ha, C., Kirk, M., Wood, M., et al. (2023). The State of Evidence for Social and Emotional Learning: A Contemporary Meta-Analysis of Universal School-Based SEL Interventions. Child Development, 94(5).', doi: 'https://doi.org/10.1111/cdev.13968', free: 'https://osf.io/wscgq/' },
 ];
 ---
 
-<div class="ue" data-ue>
-  <script is:inline>
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('(max-width: 640px)').matches) document.currentScript.parentElement.classList.add('ue-js');
-  </script>
+<div class="ue ue-h">
 
-  <header class="s s-a">
+  <header class="band hero">
+    <span class="comet" aria-hidden="true"></span>
+    <div class="stars" aria-hidden="true">{stars(26).map((s) => <i style={s}></i>)}</div>
+    <span class="planet p-gold saturn" style="--s:7rem;left:6%;top:7rem" aria-hidden="true"><i></i></span>
+    <span class="planet p-blue" style="--s:4rem;right:9%;top:11rem" aria-hidden="true"><i></i></span>
+    <span class="planet p-rose" style="--s:2.5rem;left:18%;bottom:5rem" aria-hidden="true"><i></i></span>
     <div class="w">
-      <p class="eyebrow">✦ {T.eyebrow}</p>
       <h1>{T.headline}</h1>
-      {paras(T.a1).map((p, i) => <p class:list={['t', i === 0 && 'lead']} data-rv>{rich(p).map((x) => (x.b ? <strong>{x.t}</strong> : x.t))}</p>)}
-      {paras(T.a2).map((p) => <p class="t" data-rv>{rich(p).map((x) => (x.b ? <strong>{x.t}</strong> : x.t))}</p>)}
+      <img class="rocket" src={im('yubuu-rocket.png')} alt={T.alts.rocket} />
     </div>
   </header>
 
-  <section class="s s-b" aria-labelledby="ue-b">
-    <div class="w">
-      <h2 id="ue-b" class="label">{T.bLabel}</h2>
-      {paras(T.b1).map((p) => <p class="t" data-rv>{p}</p>)}
-      <figure class="fig" data-rv><img src={img('telescope.webp')} alt={T.alts.telescope} width="445" height="355" loading="lazy" decoding="async" /></figure>
-      {paras(T.b2).map((p) => <p class="t" data-rv>{rich(p).map((x) => (x.b ? <strong>{x.t}</strong> : x.t))}</p>)}
-      {paras(T.b3).map((p) => <p class="t" data-rv>{p}</p>)}
-      <figure class="fig" data-rv><img src={img('butterfly.webp')} alt={T.alts.butterfly} width="358" height="357" loading="lazy" decoding="async" /></figure>
+  <section class="band s1">
+    <div class="w read">
+      <p>{T.a1}</p>
+      <p>{a2Pre}</p>
+    </div>
+    <div class="huge">
+      <span class="planet p-lav saturn" style="--s:9rem;right:4%;top:0" aria-hidden="true"><i></i></span>
+      <p>{a2Big}</p>
+    </div>
+    <div class="w read"><p>{a2Post}</p></div>
+  </section>
+
+  <section class="band s2">
+    <div class="horizon" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true">{stars(14).map((s) => <i style={s}></i>)}</div>
+    <div class="w read">
+      <img class="yb" src={im('ueber-uns/telescope.webp')} alt={T.alts.telescope} loading="lazy" />
+      <h2>{T.bLabel}</h2>
+      <p>{T.b1}</p>
+    </div>
+    <div class="huge">
+      <span class="planet p-sage" style="--s:6rem;left:3%;top:-1rem" aria-hidden="true"><i></i></span>
+      <span class="planet p-orange" style="--s:3rem;right:7%;bottom:0" aria-hidden="true"><i></i></span>
+      <p>{T.b2}</p>
+    </div>
+    <div class="w read">
+      <p>{T.b3}</p>
+      <img class="yb" src={im('yubuu-vine.png')} alt={T.alts.vine} loading="lazy" />
     </div>
   </section>
 
-  <div class="s s-q">
-    <div class="w"><p class="q" data-rv>{T.qLead}<em>{T.qEm}</em></p></div>
+  <div class="band ask">
+    <div class="stars" aria-hidden="true">{stars(70).map((s) => <i style={s}></i>)}</div>
+    {[1, 2].map((g) => (
+      <div class={`galaxy g${g}`} aria-hidden="true">
+        <svg viewBox="-110 -110 220 220">{galaxy(g === 1 ? 420 : 260).map((d) => <circle cx={d.x} cy={d.y} r={d.s} fill={d.c} />)}</svg>
+      </div>
+    ))}
+    <span class="planet p-lav saturn" style="--s:6.5rem;right:7%;top:3rem" aria-hidden="true"><i></i></span>
+    <span class="planet p-orange" style="--s:3.5rem;left:12%;bottom:3.5rem" aria-hidden="true"><i></i></span>
+    <span class="planet p-sage" style="--s:2.2rem;left:27%;top:2.5rem" aria-hidden="true"><i></i></span>
+    <span class="planet p-rose" style="--s:1.4rem;right:24%;bottom:2.5rem" aria-hidden="true"><i></i></span>
+    <div class="orbit" aria-hidden="true"><span class="planet p-gold" style="--s:2.6rem"><i></i></span><span class="planet p-blue" style="--s:1.8rem"><i></i></span></div>
+    <p>{T.qLead}<em>{T.qEm}</em></p>
   </div>
 
-  <section class="s s-c" aria-labelledby="ue-c">
-    <div class="stars" aria-hidden="true">{STARS.map((s) => <i style={`left:${s.x}%;top:${s.y}%;width:${s.s}px;height:${s.s}px`}></i>)}</div>
+  <section class="band night">
+    <span class="comet" aria-hidden="true"></span>
+    <div class="stars" aria-hidden="true">{stars(34).map((s) => <i style={s}></i>)}</div>
     <div class="w">
-      <h2 id="ue-c" class="label">{T.cLabel}</h2>
-      <figure class="scene" data-rv><img src={`${base}img/spielablauf/01-yubuu-lumora.webp`} alt={T.alts.lumoria} width="1200" height="650" loading="lazy" decoding="async" /></figure>
-      <p class="t c-text" data-rv>{T.c}</p>
+      <h2>{T.cLabel}</h2>
+      <p class="title">{cFirst}</p>
+      <img class="scene" src={im('spielablauf/01-yubuu-lumora.webp')} alt={T.alts.lumoria} loading="lazy" />
+      <p class="lead">{cRest}</p>
     </div>
   </section>
 
-  <section class="s s-d" aria-labelledby="ue-d">
-    <div class="w">
-      <h2 id="ue-d" class="label">{T.dLabel}</h2>
-      {paras(T.d).map((p) => <p class="t" data-rv>{rich(p).map((x) => (x.b ? <strong>{x.t}</strong> : x.t))}</p>)}
-      <figure class="wheel" data-rv>
-        <img src={img('gefuehlsrad.webp')} alt={T.alts.wheel} width="880" height="1085" loading="lazy" decoding="async" />
-        <figcaption class="badge"><span aria-hidden="true"></span>{T.dBadge}</figcaption>
-      </figure>
-      <p class="cta" data-rv><a class="btn" href={`${prefix}spiel/`}>{T.dCta}<span aria-hidden="true">→</span></a></p>
-      {paras(T.outlook).map((p) => <p class="t outlook" data-rv>{p}</p>)}
+  <section class="band s3">
+    <div class="horizon" aria-hidden="true"></div>
+    <div class="w read">
+      <h2>{T.dLabel}</h2>
+      <p>{dPre}<strong>{dName}</strong>{dPost}</p>
+      <figure class="wheel"><img src={im('ueber-uns/gefuehlsrad.webp')} alt={T.alts.wheel} loading="lazy" /><figcaption>{T.dBadge}</figcaption></figure>
+      <p><a class="btn" href={`${prefix}spiel/`}>{T.dCta}</a></p>
     </div>
+    <div class="huge soft"><span class="planet p-rose saturn" style="--s:5rem;left:5%;top:1rem" aria-hidden="true"><i></i></span><p>{T.outlook}</p></div>
   </section>
 
-  <section class="s s-e">
+  <section class="band end">
+    <div class="stars" aria-hidden="true">{stars(16).map((s) => <i style={s}></i>)}</div>
     <div class="w">
-      <img class="wink" src={img('wink-grass.webp')} alt={T.alts.wink} width="330" height="245" loading="lazy" decoding="async" />
-      <p class="closing"><span class="c1" data-rv>{T.closing1}</span><span class="c2" data-rv>{T.closing2}</span></p>
+      <img class="yb zeigt" src={im('ueber-uns/yubuu-zeigt.webp')} alt={T.alts.point} loading="lazy" />
+      <p class="closing">{T.closing1}<span>{T.closing2}</span></p>
     </div>
-  </section>
-
-  <aside class="sci" aria-labelledby="ue-sci">
-    <div class="sci-in">
+    <aside class="w sci" aria-labelledby="ue-sci">
       <h2 id="ue-sci">{T.sciTitle}</h2>
       <p>{T.sciIntro}</p>
       <ul>
         {SOURCES.map((s) => (
-          <li><p class="cite" lang="en">{s.cite}</p>
-            <p class="links"><a href={s.doi} target="_blank" rel="noopener">{T.sciStudy}</a> <span aria-hidden="true">·</span> <a href={s.free} target="_blank" rel="noopener">{T.sciFree}</a></p></li>
+          <li><p lang="en">{s.cite}</p>
+            <p><a href={s.doi} target="_blank" rel="noopener">{T.sciStudy}</a> <span aria-hidden="true">·</span> <a href={s.free} target="_blank" rel="noopener">{T.sciFree}</a></p></li>
         ))}
       </ul>
       <p>{T.sciNote} <a href={`${prefix}wissenschaftlicher-hintergrund`}>{T.sciMore}</a></p>
-      <p class="more"><a href={`${prefix}ueber-emoria`}>{T.moreEmoria} →</a></p>
-    </div>
-  </aside>
-
-  <script is:inline>
-    (() => {
-      const root = document.querySelector('[data-ue]');
-      if (!root || !root.classList.contains('ue-js')) return;
-      const items = root.querySelectorAll('[data-rv]');
-      if (!('IntersectionObserver' in window)) { items.forEach((e) => e.classList.add('in')); return; }
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
-      items.forEach((e) => io.observe(e));
-    })();
-  </script>
+      <p><a href={`${prefix}ueber-emoria`}>{T.moreEmoria}</a></p>
+    </aside>
+  </section>
 </div>
-
 <style is:global>
-  .ue { position: relative; overflow-x: hidden; overflow-x: clip; color: var(--color-ink); }
-  .ue .w { position: relative; z-index: 1; width: 100%; box-sizing: border-box; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 2.5rem); }
-  .ue p { margin: 0 0 1rem; font-family: var(--font-body); }
-  .ue .t { font-size: clamp(1.0625rem, .4vw + 1rem, 1.2rem); line-height: 1.75; color: var(--color-ink-soft); }
-  .ue strong { font-weight: 600; color: var(--color-ink); background: linear-gradient(transparent 62%, rgba(255, 179, 175, .5) 62%) no-repeat 0 0 / 100% 100%; }
-  .ue .label { margin: 0 0 1.5rem; font-family: var(--font-body); font-size: .8125rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; line-height: 1.3; color: var(--color-terracotta-deep); }
-  .ue .eyebrow { margin: 0 0 1rem; font-size: .8125rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--color-terracotta-deep); }
-  .ue h1 { margin: 0 0 1.75rem; line-height: 1.08; text-wrap: balance; }
-  .ue .fig { margin: 1.75rem 0 2rem; display: flex; justify-content: center; }
-  .ue .fig img { display: block; width: min(70%, 12rem); height: auto; filter: drop-shadow(0 14px 20px rgba(43, 42, 40, .16)); }
-  .ue .scene { margin: 0 0 1.25rem; }
-  .ue .scene img { display: block; width: 100%; height: auto; -webkit-mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, #000 54%, transparent 100%); mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, #000 54%, transparent 100%); }
-  .ue .wheel { position: relative; margin: 1.75rem auto; width: min(100%, 18rem); aspect-ratio: 4 / 5; border-radius: 1.5rem; overflow: hidden; box-shadow: var(--shadow-lift); background: var(--color-cream-deep); }
-  .ue .wheel img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .ue .badge { position: absolute; left: .8rem; top: .8rem; display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .75rem; border-radius: 999px; background: rgba(255, 255, 255, .94); font-family: var(--font-body); font-size: .8125rem; font-weight: 600; color: var(--color-terracotta-deep); box-shadow: 0 2px 8px rgba(43, 42, 40, .12); }
-  .ue .badge span { width: .5rem; height: .5rem; border-radius: 50%; background: var(--color-gold); }
-  .ue .cta { margin: 0 0 2rem; }
-  .ue .btn { display: inline-flex; align-items: center; gap: .6rem; padding: .75rem 1.4rem; border: 1.5px solid var(--color-terracotta-deep); border-radius: 999px; font-family: var(--font-body); font-size: 1rem; font-weight: 600; line-height: 1.3; text-decoration: none; color: var(--color-terracotta-deep); transition: background-color .25s, color .25s; }
-  .ue .btn:hover { background: var(--color-terracotta-deep); color: #fff; }
-  .ue .wink { display: block; width: 6rem; height: auto; margin: 0 auto 1.25rem; }
-  .ue .closing { margin: 0 auto; font-family: var(--font-display); font-weight: 600; line-height: 1.2; color: var(--color-ink); text-wrap: balance; }
-  .ue .closing span { display: block; }
-  .ue .closing .c2 { margin-top: .4em; color: var(--color-terracotta-deep); }
-  .ue .q { margin: 0 auto; font-family: var(--font-display); font-weight: 600; line-height: 1.16; color: var(--color-ink); text-wrap: balance; }
-  .ue .q em { font-style: normal; color: var(--color-terracotta-deep); background: linear-gradient(var(--color-brand), var(--color-brand)) no-repeat 0 96% / 100% .09em; }
-  .ue .stars { display: none; }
-  .ue a:focus-visible { outline: 3px solid var(--color-petrol); outline-offset: 3px; border-radius: 6px; }
+  .ue { overflow-x: clip; color: #3b3833; font-family: var(--font-body); text-align: center; }
+  .ue .band { position: relative; padding: 4rem 0; }
+  .ue .w { position: relative; z-index: 1; max-width: 37rem; margin: 0 auto; padding: 0 1.25rem; }
+  .ue p { margin: 0 0 1rem; }
+  .ue .read p { font-size: 1.1rem; line-height: 1.75; }
+  .ue h1 { font-size: clamp(2.3rem, 6vw, 4.6rem); line-height: 1.08; margin: 0 0 1.5rem; text-wrap: balance; }
+  .ue h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin: 0 0 1rem; }
+  .ue img { display: block; margin-inline: auto; }
+  .ue .rocket { width: min(22rem, 75%); }
+  .ue .yb { width: 11rem; margin-block: 1rem; }
+  .ue .huge { position: relative; max-width: 62rem; margin: 2rem auto; padding: 3.5rem 1.25rem; }
+  .ue .huge p { position: relative; z-index: 1; max-width: 22ch; margin: 0 auto; font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4.8vw, 3.5rem); line-height: 1.18; text-wrap: balance; }
+  .ue .huge.soft p { max-width: 36ch; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.4; font-weight: 500; }
+  .ue .ask { min-height: 34rem; display: grid; place-items: center; padding-inline: 1.25rem; overflow: hidden; }
+  .ue .ask p { position: relative; max-width: 20ch; margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.2; text-wrap: balance; }
+  .ue .ask em { display: block; font-style: normal; font-size: 1.5em; color: #c25a3c; }
+  .ue .orbit { position: absolute; left: 50%; top: 50%; width: min(56rem, 118vw); aspect-ratio: 2.1; translate: -50% -50%; border: 2px dashed color-mix(in srgb, currentColor 22%, transparent); border-radius: 50%; }
+  .ue .orbit .planet:first-child { left: 8%; top: 10%; }
+  .ue .orbit .planet:last-child { right: 12%; bottom: 4%; }
 
-  /* Wissenschaft: gleich in jeder Sprache, bewusst leise */
-  .ue .sci { padding: 0 clamp(1.25rem, 5vw, 3rem) 3rem; background: var(--color-cream); }
-  .ue .sci-in { max-width: 40rem; margin-inline: auto; padding-top: 1.5rem; border-top: 1px solid var(--color-cream-edge); }
-  .ue .sci h2 { margin: 0 0 .75rem; font-family: var(--font-body); font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink-soft); }
-  .ue .sci p { margin: 0 0 1rem; font-size: .9375rem; line-height: 1.65; color: var(--color-ink-soft); }
-  .ue .sci ul { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: 1rem; }
-  .ue .sci .cite { margin-bottom: .25rem; font-size: .875rem; }
-  .ue .sci .links { margin: 0; font-size: .875rem; }
-  .ue .sci a { color: var(--color-terracotta-deep); text-decoration: underline; text-underline-offset: 3px; }
-  .ue .sci .more { margin: 1.4rem 0 0; font-weight: 600; }
-  .ue .sci .more a { text-decoration: none; }
+  /* Planeten: Kugel mit drehender Oberfläche, Schattenseite, Lufthülle, Ring vorn und hinten */
+  .ue .planet { position: absolute; width: var(--s); height: var(--s); animation: float 9s ease-in-out infinite alternate; }
+  .ue .planet i { position: absolute; inset: 0; z-index: 1; border-radius: 50%; overflow: hidden; background: var(--c); box-shadow: 0 0 calc(var(--s) * .28) color-mix(in srgb, var(--c) 55%, transparent); isolation: isolate; }
+  .ue .planet i::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 300%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015 0.06' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  2.4 0 0 0 -0.7'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / var(--s) var(--s); mix-blend-mode: overlay; animation: spin 24s linear infinite; }
+  .ue .planet i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 28%, rgb(255 255 255 / .55), transparent 38%), radial-gradient(circle at 32% 30%, transparent 45%, rgb(14 10 40 / .72) 82%); box-shadow: inset 0 0 calc(var(--s) * .1) color-mix(in srgb, var(--c) 40%, #fff); }
+  .ue .saturn::before, .ue .saturn::after { content: ''; position: absolute; inset: 31% -38%; border-radius: 50%; border: calc(var(--s) * .07) double color-mix(in srgb, var(--c) 65%, #fff); rotate: -18deg; }
+  .ue .saturn::after { z-index: 2; clip-path: inset(50% -5% -20% -5%); }
+  .ue .p-gold { --c: var(--color-joy); } .ue .p-blue { --c: var(--color-sadness); } .ue .p-rose { --c: var(--color-love); }
+  .ue .p-lav { --c: var(--color-fear); } .ue .p-sage { --c: var(--color-calm); } .ue .p-orange { --c: var(--color-surprise); }
+  @keyframes spin { to { translate: calc(var(--s) * -1) 0; } }
 
-  /* Sanftes Einblenden (nur Computer, nicht bei reduzierter Bewegung) */
-  .ue-js [data-rv] { opacity: 0; transform: translateY(16px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
-  .ue-js [data-rv].in { opacity: 1; transform: none; }
+  .ue .stars i { position: absolute; width: var(--d); height: var(--d); border-radius: 50%; background: #c2ae85; box-shadow: 0 0 calc(var(--d) * 2) calc(var(--d) / 3) currentColor; color: transparent; animation: twinkle 4s ease-in-out infinite; pointer-events: none; }
+  .ue .comet { position: absolute; top: 12%; left: 62%; width: 9rem; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, transparent); rotate: -28deg; opacity: 0; animation: comet 9s ease-in 2s infinite; pointer-events: none; }
+  @keyframes comet { 0% { opacity: 0; translate: 6rem -3rem; } 4% { opacity: 1; } 14%, 100% { opacity: 0; translate: -16rem 9rem; } }
+  @keyframes twinkle { 50% { opacity: .2; scale: .6; } }
+  @keyframes float { to { translate: 0 -14px; } }
 
-  /* Farbige Kapitel: jede Station ein eigener Farbbereich */
-  .ue .s { padding: clamp(3.5rem, 7vw, 5rem) 0; text-align: center; }
-  .ue .w { max-width: 40rem; }
-  .ue .s-a { padding-top: clamp(7rem, 12vw, 9rem); background: var(--color-cream); }
-  .ue h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); }
-  .ue .lead { color: var(--color-ink); font-size: clamp(1.15rem, .8vw + 1rem, 1.35rem); }
-  .ue .s-b { background: var(--color-gold-soft); }
-  .ue .s-q { background: var(--color-brand-soft); padding: clamp(4rem, 8vw, 6rem) 0; }
-  .ue .q { font-size: clamp(1.8rem, 4.6vw, 3.2rem); max-width: 20ch; }
-  .ue .q em { color: var(--color-ink); background: linear-gradient(#fff, #fff) no-repeat 0 96% / 100% .09em; }
-  .ue .s-c { position: relative; background: linear-gradient(180deg, #0b1026, #1a1f48); }
-  .ue .s-c .stars { display: block; position: absolute; inset: 0; }
-  .ue .s-c .stars i { position: absolute; border-radius: 50%; background: var(--color-star); opacity: .6; }
-  .ue .s-c .label { color: var(--color-brand-soft); }
-  .ue .c-text { color: #f4ebd0; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.45; text-wrap: balance; }
-  .ue .s-d { background: var(--color-petrol-soft); }
-  .ue .s-e { background: var(--color-cream); }
-  .ue .closing { font-size: clamp(1.7rem, 4.2vw, 2.8rem); }
+  @media (max-width: 700px) { .ue .huge .planet, .ue .hero .planet { scale: .55; opacity: .85; } }
 
+
+  /* Übergang: der Rand eines großen Planeten */
+  .ue .horizon { position: absolute; left: -15%; right: -15%; top: -3.5rem; height: 7rem; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: inherit; }
+
+  .ue .night { background: linear-gradient(#0f1533, #1f2650); color: #f4ebd0; padding: 5rem 0; }
+  .ue .night .stars i { color: #f4ebd0; background: #fff8e6; }
+  .ue .night h2 { color: #f4ebd0; font-size: 1.1rem; font-weight: 500; }
+  .ue .night .title { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.18; text-wrap: balance; }
+  .ue .night .scene { width: min(60rem, 100vw - 1.5rem); max-width: none; position: relative; left: 50%; translate: -50% 0; margin: 1.5rem 0; -webkit-mask-image: radial-gradient(closest-side, #000 65%, transparent); mask-image: radial-gradient(closest-side, #000 65%, transparent); }
+  .ue .night .lead { font-size: 1.25rem; line-height: 1.7; }
+
+  .ue .zeigt { width: 14rem; mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .ue .wheel { max-width: 19rem; margin: 1.5rem auto; }
+  .ue .wheel img { width: 100%; border-radius: 50% 50% 1.5rem 1.5rem; }
+  .ue figcaption { font-size: .85rem; margin-top: .5rem; opacity: .8; }
+  .ue .btn { display: inline-block; padding: .75rem 1.5rem; border-radius: 99px; background: #2b2a28; color: #fff1e4; text-decoration: none; font-weight: 600; }
+  .ue .closing { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4.8vw, 3.4rem); line-height: 1.2; margin: 1rem 0 4rem; text-wrap: balance; }
+  .ue .closing span { display: block; color: #c25a3c; margin-top: .4em; }
+  .ue .sci { font-size: .9rem; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); padding-top: 1.5rem; }
+  .ue .sci h2 { font-size: 1.05rem; }
+  .ue a { color: inherit; }
+  .ue .sci ul { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .ue .sci li { margin-bottom: 1rem; }
+
+  /* H: Nachtreise – dunkler Himmel zwischen hellen Leseseiten */
+  .ue-h { background: #fff1e4; }
+  .ue-h .hero { background: linear-gradient(#0b1026, #2a2f5c); color: #f4ebd0; padding-top: 7.5rem; padding-bottom: 6rem; }
+  .ue-h .hero h1 { color: #f4ebd0; }
+  .ue-h .hero .stars i { color: #f4ebd0; background: #fff8e6; }
+  .ue-h .s1 { background: #fff1e4; margin-top: -1px; }
+  .ue-h .s1::before { content: ''; position: absolute; left: -15%; right: -15%; top: -3.5rem; height: 3.6rem; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: #fff1e4; }
+  .ue-h .s2 { background: #f8e7d3; }
+  .ue-h .ask { background: #1f2650; color: #f4ebd0; }
+  .ue-h .ask em { color: #f0b93d; }
+  .ue-h .night { background: linear-gradient(#1f2650, #0b1026); padding-top: 1rem; }
+  .ue-h .s3 { background: #fff1e4; }
+  .ue-h .end { background: linear-gradient(#fff1e4, #f8e7d3); }
+
+  /* Menü bleibt auf hellem Grund */
+  .ue-h .hero { margin-top: 4.75rem; padding-top: 3.5rem; border-radius: 2.5rem 2.5rem 0 0; }
+
+  /* Übergänge beim Scrollen, ohne JavaScript; jeder Block kommt etwas anders */
+  @supports (animation-timeline: view()) {
+    .ue .huge p, .ue .ask p { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .ue .yb { animation: swing linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .ue .scene, .ue .wheel { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  }
+  @keyframes grow { from { opacity: 0; scale: .86; } }
+  @keyframes swing { from { opacity: 0; transform: translateX(-60px) rotate(-10deg); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(70px); } }
+
+  /* Telefon: Planeten am Rand, nicht hinter der Überschrift */
+  @media (max-width: 700px) {
+    .ue .huge .planet { top: -4rem !important; bottom: auto !important; }
+    .ue .huge.soft .planet { top: -3rem !important; }
+    .ue .hero .p-gold { left: -1.5rem !important; top: auto !important; bottom: 9rem; }
+    .ue .hero .p-blue { right: -.75rem !important; top: auto !important; bottom: 13rem; }
+  }
+
+  /* "wo dann?": eigener Nachthimmel mit Galaxien */
+  .ue .ask { min-height: 44rem; isolation: isolate; background: radial-gradient(40rem 22rem at 18% 22%, rgb(154 139 198 / .3), transparent 70%), radial-gradient(38rem 24rem at 84% 78%, rgb(111 143 201 / .32), transparent 70%), #141a3d !important; color: #f4ebd0 !important; }
+  .ue .ask em { color: #f0b93d !important; }
+  .ue .ask > .stars { position: absolute; inset: 0; }
+  .ue .ask .stars i { background: #fff8e6; color: #f4ebd0; }
+  .ue .ask > p { z-index: 1; text-shadow: 0 2px 18px #141a3d; }
+  .ue .galaxy { position: absolute; z-index: 0; pointer-events: none; transform: rotate(-24deg) scaleY(.5); }
+  .ue .galaxy svg { display: block; width: 100%; height: auto; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 233 184 / .75), rgb(207 190 255 / .2) 34%, transparent 72%); animation: turn 120s linear infinite; }
+  .ue .g1 { width: 32rem; left: -7rem; top: -5rem; }
+  .ue .g2 { width: 21rem; right: -3rem; bottom: -4rem; transform: rotate(28deg) scaleY(.55); }
+  @keyframes turn { to { rotate: 360deg; } }
+  @media (max-width: 700px) { .ue .g1 { width: 20rem; left: -8rem; } .ue .g2 { width: 15rem; right: -6rem; } .ue .ask > .planet { scale: .6; } }
+
+  @media (prefers-reduced-motion: reduce) { .ue *, .ue *::before, .ue *::after { animation: none !important; } }
 </style>

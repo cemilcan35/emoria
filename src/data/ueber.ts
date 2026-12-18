@@ -30,7 +30,7 @@ export interface UeberContent {
   sciNote: string;
   sciMore: string;
   moreEmoria: string;
-  alts: { telescope: string; butterfly: string; lumoria: string; wheel: string; wink: string };
+  alts: { telescope: string; lumoria: string; wheel: string; rocket: string; vine: string; point: string };
 }
 
 const DE: UeberContent = {
@@ -40,7 +40,7 @@ const DE: UeberContent = {
   a2: 'Dabei wurde eines immer deutlicher: **Gefühle begleiten uns ein Leben lang.** Sie beeinflussen unsere Entscheidungen, unsere Beziehungen und den Umgang mit Konflikten. Trotzdem fällt es vielen Menschen schwer, eigene Gefühle zu erkennen, auszudrücken oder die Gefühle anderer zu verstehen. Was wir selbst nicht gelernt haben, können wir oft nur schwer an die nächste Generation weitergeben.',
   bLabel: 'Warum Gefühle wichtig sind',
   b1: 'Kinder wachsen heute in einer Welt auf, die sich schnell verändert. Die Erfahrungen während der Corona-Pandemie, die zunehmende Nutzung digitaler Medien und gesellschaftliche Unsicherheiten stellen Familien und pädagogische Einrichtungen vor neue Herausforderungen. Auch das familiäre Umfeld, die Beziehung zu Bezugspersonen und der alltägliche Umgang mit Gefühlen prägen die emotionale Entwicklung von Kindern. Wissenschaftliche Untersuchungen unterstreichen, wie wichtig soziale und emotionale Kompetenzen für das Wohlbefinden, das Lernen und das Zusammenleben sind.',
-  b2: 'Gleichzeitig werden in Deutschland weniger Kinder geboren als noch vor einigen Jahren. Für uns stellt sich deshalb umso mehr die Frage, welche Bildung und welche Werte wir der kommenden Generation mitgeben möchten. **Nicht nur Wissen und Leistung sollten im Mittelpunkt stehen, sondern auch Empathie, Selbstvertrauen und die Fähigkeit, sich selbst und andere zu verstehen.**',
+  b2: 'Nicht nur Wissen und Leistung sollten im Mittelpunkt stehen, sondern auch Empathie, Selbstvertrauen und die Fähigkeit, sich selbst und andere zu verstehen.',
   b3: 'Jedes Kind sollte die Möglichkeit haben, seine Gefühle kennenzulernen und offen darüber sprechen zu dürfen. Unabhängig davon, wo es aufwächst, welche Erfahrungen es mitbringt oder welche Bildungseinrichtung es besucht.',
   qLead: 'Wenn Kinder es nicht in der Kita, in der Schule oder im Elternhaus lernen, ',
   qEm: 'wo dann?',
@@ -62,10 +62,11 @@ const DE: UeberContent = {
   moreEmoria: 'Mehr über EMORIA',
   alts: {
     telescope: 'Yubuu sitzt zwischen alten Sternkarten und schaut durch ein Fernrohr.',
-    butterfly: 'Yubuu lächelt, ein Schmetterling sitzt ganz nah.',
     lumoria: 'Yubuu winkt von einem Hügel auf dem Planeten Lumoria, um Yubuu schweben kleine Lichter.',
     wheel: 'Yubuus Gefühlsrad: ein Holzrad mit zwölf runden Magnetköpfen, die Yubuus Gesicht mit verschiedenen Gefühlen zeigen.',
-    wink: 'Yubuu winkt von einem kleinen Grashügel.',
+    rocket: 'Yubuu fliegt mit einer Rakete.',
+    vine: 'Yubuu entdeckt eine geschwungene Pflanze.',
+    point: 'Yubuu zeigt nach oben.',
   },
 };
 
@@ -76,7 +77,7 @@ const EN: UeberContent = {
   a2: 'One thing became clearer and clearer: **feelings stay with us for life.** They shape our decisions, our relationships and the way we handle conflict. Even so, many people find it hard to recognise their own feelings, to express them, or to understand how others feel. What we have never learned ourselves is often hard to pass on to the next generation.',
   bLabel: 'Why feelings matter',
   b1: 'Children today grow up in a world that is changing fast. The experience of the Covid pandemic, the growing use of digital media and wider uncertainty in society bring new challenges for families and educational settings. The family environment, the bond with the people closest to a child and the everyday way feelings are handled at home also shape how children develop emotionally. Research highlights how important social and emotional skills are for wellbeing, learning and living together.',
-  b2: 'At the same time, fewer children are being born in Germany than a few years ago. All the more, we ask ourselves what kind of education and which values we want to hand on to the next generation. **Knowledge and achievement should not be the only focus. Empathy, self-confidence and the ability to understand yourself and others matter just as much.**',
+  b2: 'Knowledge and achievement should not be the only focus. Empathy, self-confidence and the ability to understand yourself and others matter just as much.',
   b3: 'Every child should have the chance to get to know their feelings and to talk about them openly, no matter where they grow up, what experiences they bring with them or which educational setting they attend.',
   qLead: 'If children don’t learn it in kindergarten, at school or at home, ',
   qEm: 'where will they?',
@@ -98,10 +99,11 @@ const EN: UeberContent = {
   moreEmoria: 'More about EMORIA',
   alts: {
     telescope: 'Yubuu sits among old star charts and looks through a telescope.',
-    butterfly: 'Yubuu smiles, with a butterfly resting close by.',
     lumoria: 'Yubuu waves from a hill on the planet Lumoria, with small lights floating around.',
     wheel: 'Yubuu’s Feeling Wheel: a wooden wheel with twelve round magnetic heads showing Yubuu’s face with different feelings.',
-    wink: 'Yubuu waves from a small grassy hill.',
+    rocket: 'Yubuu flying in a rocket.',
+    vine: 'Yubuu discovering a curly plant.',
+    point: 'Yubuu pointing upwards.',
   },
 };
 
@@ -112,7 +114,7 @@ const TR: UeberContent = {
   a2: 'Zamanla bir şey giderek netleşti: **Duygular bizimle ömür boyu yaşar.** Kararlarımızı, ilişkilerimizi ve çatışmalarla başa çıkış biçimimizi etkilerler. Yine de birçok insan kendi duygularını tanımakta, ifade etmekte ya da başkalarının duygularını anlamakta zorlanıyor. Kendimizin öğrenemediğini bir sonraki nesle aktarmak çoğu zaman kolay olmuyor.',
   bLabel: 'Duygular neden önemli?',
   b1: 'Çocuklar bugün hızla değişen bir dünyada büyüyor. Pandemi dönemi, dijital medyanın giderek artan kullanımı ve toplumdaki belirsizlikler, aileleri ve eğitim kurumlarını yeni zorluklarla karşı karşıya bırakıyor. Aile ortamı, çocuğun bakım verenlerle ilişkisi ve evde duyguların günlük olarak nasıl ele alındığı da çocukların duygusal gelişimini şekillendiriyor. Bilimsel araştırmalar, sosyal ve duygusal becerilerin esenlik, öğrenme ve birlikte yaşam için ne kadar önemli olduğunu vurguluyor.',
-  b2: 'Aynı zamanda Almanya’da birkaç yıl öncesine göre daha az çocuk doğuyor. Bu da bizim için şu soruyu daha da önemli kılıyor: Gelecek nesle nasıl bir eğitim ve hangi değerleri bırakmak istiyoruz? **Yalnızca bilgi ve başarı değil, empati, özgüven ve kendini ve başkalarını anlayabilme becerisi de merkezde olmalı.**',
+  b2: 'Yalnızca bilgi ve başarı değil, empati, özgüven ve kendini ve başkalarını anlayabilme becerisi de merkezde olmalı.',
   b3: 'Her çocuğun, nerede büyürse büyüsün, hangi deneyimlerle gelirse gelsin ve hangi eğitim kurumuna giderse gitsin, duygularını tanıma ve onlar hakkında açıkça konuşma imkânı olmalı.',
   qLead: 'Çocuklar bunu anaokulunda, okulda ya da evde öğrenemezse, ',
   qEm: 'nerede öğrenecek?',
@@ -134,10 +136,11 @@ const TR: UeberContent = {
   moreEmoria: 'EMORIA hakkında daha fazlası',
   alts: {
     telescope: 'Yubuu eski yıldız haritalarının arasında oturup teleskopla bakıyor.',
-    butterfly: 'Yubuu gülümsüyor, çok yakınında bir kelebek duruyor.',
     lumoria: 'Yubuu, Lumoria gezegenindeki bir tepeden el sallıyor, çevresinde küçük ışıklar uçuşuyor.',
     wheel: 'Yubuu’nun Duygu Çarkı: Yubuu’nun yüzünü farklı duygularla gösteren on iki yuvarlak mıknatıs kafalı ahşap bir çark.',
-    wink: 'Yubuu küçük bir çimenlik tepeden el sallıyor.',
+    rocket: 'Yubuu roketle uçuyor.',
+    vine: 'Yubuu kıvrımlı bir bitkiyi keşfediyor.',
+    point: 'Yubuu yukarıyı gösteriyor.',
   },
 };
 
@@ -148,7 +151,7 @@ const FR: UeberContent = {
   a2: 'Une chose est devenue de plus en plus évidente : **les émotions nous accompagnent toute la vie.** Elles influencent nos décisions, nos relations et la façon dont nous gérons les conflits. Pourtant, beaucoup de personnes ont du mal à reconnaître leurs propres émotions, à les exprimer ou à comprendre celles des autres. Ce que nous n’avons pas appris nous-mêmes, nous avons souvent du mal à le transmettre à la génération suivante.',
   bLabel: 'Pourquoi les émotions comptent',
   b1: 'Aujourd’hui, les enfants grandissent dans un monde qui change vite. Les années de pandémie, l’usage croissant des écrans et les incertitudes de la société posent de nouveaux défis aux familles et aux structures éducatives. L’environnement familial, la relation avec les personnes de référence et la façon dont on parle des émotions au quotidien marquent aussi le développement émotionnel des enfants. Des recherches scientifiques soulignent à quel point les compétences sociales et émotionnelles comptent pour le bien-être, l’apprentissage et la vie en commun.',
-  b2: 'Parallèlement, il naît moins d’enfants en Allemagne qu’il y a quelques années. Raison de plus pour nous demander quelle éducation et quelles valeurs nous voulons transmettre à la génération qui vient. **L’important n’est pas seulement le savoir et la réussite, mais aussi l’empathie, la confiance en soi et la capacité de se comprendre soi-même et de comprendre les autres.**',
+  b2: 'L’important n’est pas seulement le savoir et la réussite, mais aussi l’empathie, la confiance en soi et la capacité de se comprendre soi-même et de comprendre les autres.',
   b3: 'Chaque enfant devrait pouvoir apprendre à connaître ses émotions et en parler librement, peu importe où il grandit, quelle est son histoire ou quel établissement il fréquente.',
   qLead: 'Si les enfants ne l’apprennent ni à la crèche, ni à l’école, ni à la maison, ',
   qEm: 'où alors ?',
@@ -170,10 +173,11 @@ const FR: UeberContent = {
   moreEmoria: 'En savoir plus sur EMORIA',
   alts: {
     telescope: 'Yubuu est assis parmi de vieilles cartes du ciel et regarde dans une lunette.',
-    butterfly: 'Yubuu sourit, un papillon se tient tout près.',
     lumoria: 'Yubuu fait coucou depuis une colline de la planète Lumoria, de petites lumières flottent autour.',
     wheel: 'La roue des émotions de Yubuu : une roue en bois avec douze têtes magnétiques rondes qui montrent le visage de Yubuu avec différentes émotions.',
-    wink: 'Yubuu fait coucou depuis une petite colline couverte d’herbe.',
+    rocket: 'Yubuu vole à bord d’une fusée.',
+    vine: 'Yubuu découvre une plante en spirale.',
+    point: 'Yubuu montre quelque chose en haut.',
   },
 };
 
@@ -184,7 +188,7 @@ const ES: UeberContent = {
   a2: 'Algo se fue haciendo cada vez más claro: **las emociones nos acompañan toda la vida.** Influyen en nuestras decisiones, en nuestras relaciones y en cómo afrontamos los conflictos. Aun así, a muchas personas les cuesta reconocer sus propias emociones, expresarlas o entender las de los demás. Lo que nosotros mismos no hemos aprendido, a menudo nos resulta difícil transmitirlo a la siguiente generación.',
   bLabel: 'Por qué importan las emociones',
   b1: 'Hoy los niños crecen en un mundo que cambia deprisa. Lo vivido durante la pandemia, el uso cada vez mayor de los medios digitales y las incertidumbres de la sociedad plantean nuevos retos a las familias y a los centros educativos. También el entorno familiar, el vínculo con las personas de referencia y la forma cotidiana de tratar las emociones marcan el desarrollo emocional de los niños. Distintas investigaciones científicas subrayan lo importantes que son las competencias sociales y emocionales para el bienestar, el aprendizaje y la convivencia.',
-  b2: 'Al mismo tiempo, en Alemania nacen menos niños que hace unos años. Por eso nos preguntamos con más razón qué educación y qué valores queremos transmitir a la próxima generación. **No solo los conocimientos y el rendimiento deberían estar en el centro, sino también la empatía, la confianza en uno mismo y la capacidad de entenderse a sí mismo y a los demás.**',
+  b2: 'No solo los conocimientos y el rendimiento deberían estar en el centro, sino también la empatía, la confianza en uno mismo y la capacidad de entenderse a sí mismo y a los demás.',
   b3: 'Todo niño debería tener la oportunidad de conocer sus emociones y de hablar de ellas con libertad. Da igual dónde crezca, qué experiencias lleve consigo o qué centro educativo frecuente.',
   qLead: 'Si los niños no lo aprenden en la guardería, en el colegio o en casa, ',
   qEm: '¿dónde entonces?',
@@ -206,10 +210,11 @@ const ES: UeberContent = {
   moreEmoria: 'Más sobre EMORIA',
   alts: {
     telescope: 'Yubuu está sentado entre antiguos mapas estelares y mira por un telescopio.',
-    butterfly: 'Yubuu sonríe, con una mariposa muy cerca.',
     lumoria: 'Yubuu saluda desde una colina del planeta Lumoria, con pequeñas luces flotando alrededor.',
     wheel: 'La rueda de las emociones de Yubuu: una rueda de madera con doce cabezas magnéticas redondas que muestran la cara de Yubuu con distintas emociones.',
-    wink: 'Yubuu saluda desde una pequeña colina cubierta de hierba.',
+    rocket: 'Yubuu vuela en un cohete.',
+    vine: 'Yubuu descubre una planta en espiral.',
+    point: 'Yubuu señala hacia arriba.',
   },
 };
 
@@ -220,7 +225,7 @@ const DA: UeberContent = {
   a2: 'Én ting blev stadig tydeligere: **Følelser følger os hele livet.** De påvirker vores beslutninger, vores relationer og den måde, vi håndterer konflikter på. Alligevel er det svært for mange mennesker at genkende deres egne følelser, udtrykke dem eller forstå andres følelser. Det, vi ikke selv har lært, kan vi ofte kun vanskeligt give videre til den næste generation.',
   bLabel: 'Hvorfor følelser er vigtige',
   b1: 'I dag vokser børn op i en verden, der forandrer sig hurtigt. Erfaringerne fra coronapandemien, den stigende brug af digitale medier og samfundsmæssig usikkerhed stiller familier og pædagogiske institutioner over for nye udfordringer. Også familiens rammer, relationen til de nærmeste voksne og den daglige omgang med følelser præger børns følelsesmæssige udvikling. Videnskabelige undersøgelser understreger, hvor vigtige sociale og følelsesmæssige kompetencer er for trivsel, læring og det at leve sammen.',
-  b2: 'Samtidig bliver der født færre børn i Tyskland end for nogle år siden. For os gør det spørgsmålet endnu mere påtrængende: Hvilken uddannelse og hvilke værdier vil vi give den kommende generation med? **Det skal ikke kun handle om viden og præstation, men også om empati, selvtillid og evnen til at forstå sig selv og andre.**',
+  b2: 'Det skal ikke kun handle om viden og præstation, men også om empati, selvtillid og evnen til at forstå sig selv og andre.',
   b3: 'Ethvert barn bør have mulighed for at lære sine følelser at kende og tale åbent om dem, uanset hvor det vokser op, hvilke erfaringer det har med sig, og hvilken institution det går i.',
   qLead: 'Hvis børn ikke lærer det i børnehaven, i skolen eller derhjemme, ',
   qEm: 'hvor så?',
@@ -242,10 +247,11 @@ const DA: UeberContent = {
   moreEmoria: 'Mere om EMORIA',
   alts: {
     telescope: 'Yubuu sidder blandt gamle stjernekort og kigger gennem en kikkert.',
-    butterfly: 'Yubuu smiler, og en sommerfugl sidder tæt ved.',
     lumoria: 'Yubuu vinker fra en bakke på planeten Lumoria, og små lys svæver rundt omkring.',
     wheel: 'Yubuus følelseshjul: et træhjul med tolv runde magnethoveder, der viser Yubuus ansigt med forskellige følelser.',
-    wink: 'Yubuu vinker fra en lille græsbakke.',
+    rocket: 'Yubuu flyver i en raket.',
+    vine: 'Yubuu opdager en snoet plante.',
+    point: 'Yubuu peger opad.',
   },
 };
 
@@ -256,7 +262,7 @@ const SV: UeberContent = {
   a2: 'En sak blev allt tydligare: **känslor följer oss hela livet.** De påverkar våra beslut, våra relationer och hur vi hanterar konflikter. Ändå har många människor svårt att känna igen sina egna känslor, uttrycka dem eller förstå andras. Det vi inte själva har lärt oss kan vi ofta bara med svårighet föra vidare till nästa generation.',
   bLabel: 'Därför är känslor viktiga',
   b1: 'Barn växer i dag upp i en värld som förändras snabbt. Erfarenheterna från coronapandemin, den ökande användningen av digitala medier och samhällelig osäkerhet ställer familjer och pedagogiska verksamheter inför nya utmaningar. Även familjemiljön, relationen till närmaste vuxna och det dagliga sättet att hantera känslor präglar barns känslomässiga utveckling. Vetenskapliga studier understryker hur viktiga sociala och känslomässiga färdigheter är för välbefinnande, lärande och att leva tillsammans.',
-  b2: 'Samtidigt föds det färre barn i Tyskland än för några år sedan. För oss gör det frågan ännu viktigare: Vilken utbildning och vilka värderingar vill vi ge den kommande generationen med sig? **Det ska inte bara handla om kunskap och prestation, utan också om empati, självförtroende och förmågan att förstå sig själv och andra.**',
+  b2: 'Det ska inte bara handla om kunskap och prestation, utan också om empati, självförtroende och förmågan att förstå sig själv och andra.',
   b3: 'Varje barn borde ha möjlighet att lära känna sina känslor och få prata öppet om dem, oavsett var det växer upp, vilka erfarenheter det bär med sig och vilken verksamhet det går i.',
   qLead: 'Om barn inte lär sig det i förskolan, i skolan eller hemma, ',
   qEm: 'var då?',
@@ -278,10 +284,11 @@ const SV: UeberContent = {
   moreEmoria: 'Mer om EMORIA',
   alts: {
     telescope: 'Yubuu sitter bland gamla stjärnkartor och tittar genom en kikare.',
-    butterfly: 'Yubuu ler, och en fjäril sitter alldeles intill.',
     lumoria: 'Yubuu vinkar från en kulle på planeten Lumoria, och små ljus svävar runt omkring.',
     wheel: 'Yubuus känslohjul: ett trähjul med tolv runda magnethuvuden som visar Yubuus ansikte med olika känslor.',
-    wink: 'Yubuu vinkar från en liten gräskulle.',
+    rocket: 'Yubuu flyger i en raket.',
+    vine: 'Yubuu upptäcker en slingrande växt.',
+    point: 'Yubuu pekar uppåt.',
   },
 };
 
@@ -292,7 +299,7 @@ const NO: UeberContent = {
   a2: 'Én ting ble stadig tydeligere: **Følelser følger oss gjennom hele livet.** De påvirker valgene våre, relasjonene våre og hvordan vi håndterer konflikter. Likevel har mange mennesker vanskelig for å kjenne igjen egne følelser, uttrykke dem eller forstå andres følelser. Det vi ikke selv har lært, kan vi ofte bare med vanskelighet gi videre til neste generasjon.',
   bLabel: 'Hvorfor følelser er viktige',
   b1: 'Barn vokser i dag opp i en verden som forandrer seg raskt. Erfaringene fra koronapandemien, økende bruk av digitale medier og usikkerhet i samfunnet stiller familier og pedagogiske virksomheter overfor nye utfordringer. Også familiemiljøet, relasjonen til nære omsorgspersoner og den daglige omgangen med følelser preger barns følelsesmessige utvikling. Vitenskapelige undersøkelser understreker hvor viktige sosiale og emosjonelle ferdigheter er for trivsel, læring og det å leve sammen.',
-  b2: 'Samtidig blir det født færre barn i Tyskland enn for noen år siden. For oss gjør det spørsmålet enda viktigere: Hvilken utdanning og hvilke verdier vil vi gi den kommende generasjonen med seg? **Det skal ikke bare handle om kunnskap og prestasjon, men også om empati, selvtillit og evnen til å forstå seg selv og andre.**',
+  b2: 'Det skal ikke bare handle om kunnskap og prestasjon, men også om empati, selvtillit og evnen til å forstå seg selv og andre.',
   b3: 'Hvert barn bør ha mulighet til å bli kjent med følelsene sine og snakke åpent om dem, uansett hvor det vokser opp, hvilke erfaringer det har med seg og hvilken virksomhet det går i.',
   qLead: 'Hvis barn ikke lærer det i barnehagen, på skolen eller hjemme, ',
   qEm: 'hvor da?',
@@ -314,10 +321,11 @@ const NO: UeberContent = {
   moreEmoria: 'Mer om EMORIA',
   alts: {
     telescope: 'Yubuu sitter blant gamle stjernekart og ser gjennom en kikkert.',
-    butterfly: 'Yubuu smiler, og en sommerfugl sitter like ved.',
     lumoria: 'Yubuu vinker fra en bakke på planeten Lumoria, og små lys svever rundt.',
     wheel: 'Yubuus følelseshjul: et trehjul med tolv runde magnethoder som viser Yubuus ansikt med ulike følelser.',
-    wink: 'Yubuu vinker fra en liten gresskledd bakke.',
+    rocket: 'Yubuu flyr i en rakett.',
+    vine: 'Yubuu oppdager en snodig plante.',
+    point: 'Yubuu peker oppover.',
   },
 };
 
@@ -328,7 +336,7 @@ const FI: UeberContent = {
   a2: 'Yksi asia kävi yhä selvemmäksi: **tunteet kulkevat mukanamme koko elämän.** Ne vaikuttavat päätöksiimme, ihmissuhteisiimme ja tapaamme käsitellä ristiriitoja. Silti monen on vaikea tunnistaa omia tunteitaan, ilmaista niitä tai ymmärtää toisten tunteita. Sitä, mitä emme ole itse oppineet, on usein vaikea välittää seuraavalle sukupolvelle.',
   bLabel: 'Miksi tunteilla on väliä',
   b1: 'Lapset kasvavat nykyään nopeasti muuttuvassa maailmassa. Koronapandemian kokemukset, digitaalisen median lisääntyvä käyttö ja yhteiskunnan epävarmuus asettavat perheet ja kasvatusyhteisöt uusien haasteiden eteen. Myös perheen ympäristö, suhde läheisiin aikuisiin ja tunteiden käsittely arjessa muovaavat lasten tunne-elämän kehitystä. Tutkimukset korostavat, miten tärkeitä sosiaaliset ja tunnetaidot ovat hyvinvoinnille, oppimiselle ja yhdessä elämiselle.',
-  b2: 'Samaan aikaan Saksassa syntyy vähemmän lapsia kuin joitakin vuosia sitten. Siksi kysymys on meille entistä tärkeämpi: minkälaisen koulutuksen ja minkälaiset arvot haluamme antaa tulevalle sukupolvelle? **Keskiössä eivät saisi olla vain tieto ja suoritukset, vaan myös empatia, itseluottamus ja kyky ymmärtää itseä ja toisia.**',
+  b2: 'Keskiössä eivät saisi olla vain tieto ja suoritukset, vaan myös empatia, itseluottamus ja kyky ymmärtää itseä ja toisia.',
   b3: 'Jokaisella lapsella pitäisi olla mahdollisuus tutustua tunteisiinsa ja puhua niistä avoimesti riippumatta siitä, missä hän kasvaa, minkälaisia kokemuksia hänellä on tai minkä yksikön piirissä hän on.',
   qLead: 'Jos lapset eivät opi sitä päiväkodissa, koulussa tai kotona, ',
   qEm: 'missä sitten?',
@@ -350,10 +358,11 @@ const FI: UeberContent = {
   moreEmoria: 'Lisää EMORIAsta',
   alts: {
     telescope: 'Yubuu istuu vanhojen tähtikarttojen keskellä ja katsoo kaukoputkella.',
-    butterfly: 'Yubuu hymyilee, ja perhonen istuu aivan vieressä.',
     lumoria: 'Yubuu vilkuttaa Lumoria-planeetan kukkulalla, ja pieniä valoja leijuu ympärillä.',
     wheel: 'Yubuun tunnepyörä: puinen pyörä, jossa on kaksitoista pyöreää magneettipäätä, jotka näyttävät Yubuun kasvot eri tunteissa.',
-    wink: 'Yubuu vilkuttaa pienellä ruohoisella kukkulalla.',
+    rocket: 'Yubuu lentää raketilla.',
+    vine: 'Yubuu löytää kiehkuraisen kasvin.',
+    point: 'Yubuu osoittaa ylöspäin.',
   },
 };
 
